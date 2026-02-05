@@ -6,6 +6,8 @@ import { useAuth } from "./context/AuthContext";
 import { LoginTemp } from "./components/LoginTemp";
 import { LoginPage } from "./pages/LoginPage";
 import { RequireAuth } from "./components/RequireAuth";
+import { PublicLayout } from "./layouts/PublicLayouts";
+import { LandingPage } from "./pages/LandingPage";
 
 function App() {
   const { isAuthenticated } = useAuth();
@@ -13,7 +15,9 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Rutas Públicas */}
-
+        <Route path="/" element={<PublicLayout />}>
+          <Route index element={<LandingPage />} />
+        </Route>
         {/* 🔐 ZONA PRIVADA (SpyNet) 
             Envolvemos el Layout Privado con RequireAuth.
             Si no estás logueado, ni siquiera se renderiza el MainLayout.
